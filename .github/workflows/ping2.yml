@@ -1,0 +1,15 @@
+name: Second Minecraft Ping
+
+on:
+  schedule:
+    - cron: "2-59/5 * * * *"
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Install ping tool
+        run: npm install -g mc-ping-updated
+
+      - name: Ping server
+        run: mc-ping mumumelelo.falix.gg
