@@ -1,0 +1,15 @@
+name: Ping Minecraft Server
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"   # every 5 minutes
+  workflow_dispatch:
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ping server
+        run: |
+          timeout 10 bash -c "</dev/tcp/mumumelelo.falix.gg/25600" || true
+          echo "Pinged at $(date)"
